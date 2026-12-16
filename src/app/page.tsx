@@ -16,7 +16,7 @@ const statement =
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
 /** Website grid spans: a large first card, then a row of four-wide cards. */
-const siteSpans = ["md:col-span-2 lg:col-span-7", "lg:col-span-5", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
+const siteSpans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
 
 export default function Home() {
   const [firstSite, ...otherSites] = websiteProjects;

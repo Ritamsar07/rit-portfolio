@@ -41,7 +41,7 @@ export default function WorkPage() {
         </h2>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {websiteProjects.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} preload={i === 0} size={i === 0 ? "lg" : "md"} className={i === 0 ? "md:col-span-2" : ""} />
+            <ProjectCard key={p.slug} project={p} preload={i === 0} />
           ))}
         </div>
       </section>

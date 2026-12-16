@@ -2,7 +2,7 @@ import { TODO, type Project } from "./types";
 
 /**
  * Project list = exactly Ritam's list (16 Dec 2026, revision 5):
- *  - Websites he made: Kanyakunj, Sam Studio, gaming café, PCNC, Dragon King Shotokan.
+ *  - Websites he made: Sam Studio, gaming café, PCNC, Dragon King Shotokan.
  *  - SEO, AEO & GEO work: Melbourne 13 Taxi, Hamilton Piano Co, Evermore Ridge,
  *    North West Melbourne Taxi.
  *
@@ -15,30 +15,6 @@ const SEO_ROLE = "SEO, AEO and GEO";
 
 export const projects: Project[] = [
   // ---------------- Websites ----------------
-  {
-    slug: "kanyakunj",
-    name: "Kanyakunj",
-    kind: "build",
-    sector: "E-commerce · ethnic wear",
-    summary: "Online store for a women's ethnic-wear label, with a headless Next.js front end on a WooCommerce back end.",
-    stack: ["Next.js (App Router)", "WordPress", "WooCommerce", "Razorpay"],
-    role: BUILD_ROLE,
-    liveUrl: "https://kanyakunj.com/",
-    featured: true,
-    images: {
-      desktop: "/work/kanyakunj/desktop.webp",
-      mobile: "/work/kanyakunj/mobile.webp",
-      alt: "Kanyakunj home page: three-panel hero with the headline 'Everyday, beautifully.' and a Shop the Sale button",
-    },
-    problem: TODO("What the client needed before the project"),
-    approach: [TODO("What Ritam did, step by step")],
-    results: [],
-    permission: TODO("Client permission to feature Kanyakunj"),
-    launchNotes: [
-      "Fix the 8 products that show a price of ₹1 before featuring.",
-      "Add canonical, Open Graph, Product schema, robots.txt and sitemap.xml.",
-    ],
-  },
   {
     slug: "sam-studio",
     name: "Sam Studio",
