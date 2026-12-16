@@ -15,7 +15,9 @@ export const site = {
     sub: "I'm Ritam. I design and build websites, and do SEO, AEO and GEO, so businesses get found on Google and in AI answers.",
   },
   /** Production URL. Used for canonical URLs, sitemap and Open Graph. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000") as string,
+  url: (process.env.NEXT_PUBLIC_SITE_URL ??
+    // On Vercel, fall back to the production domain it provides at build time.
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")) as string,
   domain: TODO("Production domain (e.g. ritamsarkar.com)") as Maybe<string>,
   location: {
     country: "India",
