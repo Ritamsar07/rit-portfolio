@@ -1,0 +1,295 @@
+/* Pointer values are relative to a stationary surface. The previews can
+   move without moving their link, caption, or keyboard focus outline. */
+.motion-card {
+  --dx: 0;
+  --dy: 0;
+  --settle: .66s cubic-bezier(.2,.8,.2,1);
+  --follow: .33s cubic-bezier(.18,.72,.18,1);
+  --spring: cubic-bezier(.21,1.38,.38,1);
+  position: relative;
+  perspective: max(1050px, 78vw);
+}
+.motion-card > * { pointer-events: none }
+.device-pair { position: relative; transform-style: preserve-3d }
+.preview .phone {
+  position: absolute; width: 24%; padding: .9%; right: 2%; bottom: -1%;
+  opacity: 0; transform-origin: 42% 85%;
+}
+.project a:focus-visible .phone { opacity: 1 }
+.project a:is(:hover,:focus-visible) .project-info svg { color: var(--accent) }
+@media (prefers-reduced-motion: reduce) {
+  .project a:hover .phone { opacity: 1 }
+}
+.project-info { position: relative }
+.motion-card .screen::after,.motion-card .phone::after,.print-stack > :first-child::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  opacity: 0;
+  background: linear-gradient(115deg,transparent 24%,#fff2 39%,#ffffff42 45%,#fff1 55%,transparent 70%);
+  background-size: 225% 100%; background-position: 100% 50%;
+}
+
+/* Only the homepage identity card has a second, orange backing print. */
+.print-stack { isolation: isolate }
+.identity::before,.print-stack::after {
+  content: ""; position: absolute; inset: 1%; z-index: -1;
+  transform-origin: 50% 94%; pointer-events: none;
+}
+.identity::before { background: var(--accent) }
+.print-stack::after {
+  background: repeating-linear-gradient(125deg,#ffffff26 0 1px,transparent 1px 5px),var(--ink);
+  border: 1px solid #ffffff40;
+}
+.bio-print { display: block; width: min(67%, 300px); margin: clamp(40px,4vw,80px) 0 0 9%; color: var(--ink) }
+.identity { aspect-ratio: 1.65; container-type: inline-size }
+.identity::before,.identity::after { transform-origin: 50% 76% }
+.about-intro .print-stack::after { transform-origin: center }
+.identity::before { transform: rotate(-8deg) }
+.identity::after { transform: rotate(7deg) }
+.identity-face {
+  position: relative; height: 100%; overflow: hidden; background: var(--paper);
+  transform: rotate(-2deg); box-shadow: 0 6px 18px #0003;
+}
+.identity-face::before {
+  content: ""; position: absolute; inset: 9% -4% auto auto; width: 57%;
+  background: var(--accent); border-radius: 50%; aspect-ratio: 1;
+}
+.identity-face svg { position: absolute; width: 25%; height: auto; left: 7%; top: 11%; color: var(--ink) }
+.identity-face img {
+  position: absolute; right: -8%; bottom: -5%; width: 61%; height: auto;
+  filter: grayscale(1) contrast(1.1);
+}
+.identity-face span {
+  position: absolute; bottom: 9%; left: 7%; font-size: 6.2cqw; letter-spacing: -.035em;
+  font-weight: 500;
+}
+@media (max-width: 740px) {
+  .bio-intro { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px }
+  .bio-print { margin: 2% 6% 0 0; width: min(42%,190px) }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Open the lid on its hinge as each row arrives. The moving screen has
+     its own transform so hovering during the entrance stays responsive. */
+  .projects { --delay: 0ms }
+  @media (min-width: 1060px) {
+    .project:nth-child(3n+2) { --delay: 80ms }
+    .project:nth-child(3n) { --delay: 160ms }
+  }
+  @media (min-width: 660px) and (max-width: 1059px) {
+    .project:nth-child(even) { --delay: 85ms }
+  }
+  .preview[data-entered] .screen {
+    transform-origin: center bottom;
+    animation: lid-open .98s var(--delay) cubic-bezier(.19,.89,.23,1) backwards;
+  }
+  .preview[data-entered] .device-pair {
+    animation: device-arrive .88s var(--delay) var(--ease) backwards;
+  }
+  @keyframes lid-open {
+    from { transform: perspective(850px) rotateX(-51deg); filter: brightness(.6) }
+    68% { transform: perspective(850px) rotateX(2.8deg); filter: brightness(1) }
+    to { transform: perspective(850px) rotateX(0deg) }
+  }
+  @keyframes device-arrive {
+    from { transform: translateY(9%) scale(.93) }
+    to { transform: none }
+  }
+
+  /* The cards stay in their grid cells for pointer and keyboard input. Only
+     their previews fan out, with the second row arriving from the sides. */
+  @supports (animation-timeline: view()) {
+    #work .project {
+      view-timeline-name: --project-row;
+      --offset: 0%;
+      --angle: 0deg;
+      --rise: 10%;
+    }
+    @media (min-width: 1060px) {
+      #work .project:nth-child(3n+1) { --offset: 72%; --angle: -15deg }
+      #work .project:nth-child(3n) { --offset: -72%; --angle: 15deg }
+      #work .project:nth-child(3n+2) { --rise: 0%; z-index: 1 }
+      #work .project:nth-child(4) { --offset: -4%; --angle: 5deg }
+      #work .project:nth-child(6) { --offset: 4%; --angle: -5deg }
+    }
+    @media (min-width: 660px) and (max-width: 1059px) {
+      #work .project:nth-child(odd) { --offset: 30%; --angle: -9deg }
+      #work .project:nth-child(even) { --offset: -30%; --angle: 9deg }
+    }
+    @media (max-width: 659px) {
+      #work .project:nth-child(odd) { --angle: -5deg }
+      #work .project:nth-child(even) { --angle: 5deg }
+    }
+    #work .device-pair {
+      animation: unfold-row cubic-bezier(.42,.06,.32,1) both;
+      animation-timeline: --project-row;
+      animation-range: entry 9% entry 100%;
+      transform-origin: center bottom;
+    }
+    #work .screen {
+      animation: open-screen linear both;
+      animation-timeline: --project-row;
+      animation-range: entry 4% entry 74%;
+      transform-origin: bottom;
+    }
+    #work a:focus-visible :is(.device-pair,.screen) { animation: none }
+    @keyframes unfold-row {
+      from { transform: translate(var(--offset),var(--rise)) rotate(var(--angle)) scale(.84) }
+      to { transform: none }
+    }
+    @keyframes open-screen {
+      from { transform: perspective(900px) rotateX(-48deg); filter: brightness(.72) }
+      to { transform: none; filter: none }
+    }
+  }
+
+  .preview .laptop { transition: transform var(--settle) }
+  .preview .phone {
+    transform: translate3d(-32%,1%,-25px) rotate(-8deg) scale(.77);
+    transition: transform .57s var(--ease), opacity .22s ease-out;
+  }
+  .preview::before {
+    content: ""; position: absolute; inset: auto 3% -7% 3%; height: 12%;
+    background: radial-gradient(closest-side,#19181342,transparent);
+    opacity: 0; transition: opacity .45s, transform var(--settle);
+  }
+  .preview .laptop::after { transition: opacity .45s }
+  .motion-card .screen::after,.motion-card .phone::after,.print-stack > :first-child::after {
+    transition: opacity .35s, background-position .74s var(--ease);
+  }
+  .motion-card[data-tracking] :is(.screen,.phone)::after,.print-stack[data-tracking] > :first-child::after {
+    opacity: .6;
+    background-position: calc(43% - var(--dx)*33%) center;
+  }
+  .project-info::after {
+    content: ""; height: 1px; position: absolute; inset: auto 0 -13px;
+    background: var(--ink); transform: scaleX(0); transform-origin: right;
+    transition: transform .55s var(--ease);
+  }
+  .project a:is(:focus-visible,:has([data-tracking])) .project-info::after {
+    transform: scaleX(1); transform-origin: left;
+  }
+  .project a:is(:focus-visible,:has([data-tracking])) .project-info svg {
+    translate: 3px -3px; animation: arrow-pass .55s var(--ease);
+  }
+  @keyframes arrow-pass {
+    0% { translate: 0 0 }
+    34% { translate: 7px -7px; opacity: 0 }
+    35% { translate: -7px 7px; opacity: 0 }
+    100% { translate: 3px -3px; opacity: 1 }
+  }
+  :is(.preview[data-tracking],a:focus-visible .preview)::before {
+    opacity: .95; transform: translateX(calc(-4% + var(--dx)*3%)) scale(.91,1.3);
+  }
+  :is(.preview[data-tracking],a:focus-visible .preview) .laptop {
+    transition: transform var(--follow);
+    transform: translate3d(calc(-5% + var(--dx)*1.6%),-6%,0)
+               rotateX(calc(var(--dy)*-8deg)) rotateY(calc(5deg + var(--dx)*9deg)) scale(.936);
+  }
+  :is(.preview[data-tracking],a:focus-visible .preview) .laptop::after { opacity: 0 }
+  :is(.preview[data-tracking],a:focus-visible .preview) .phone {
+    opacity: 1;
+    transform: translate3d(calc(var(--dx)*13%),calc(var(--dy)*6%),44px)
+               rotateX(calc(-9deg*var(--dy))) rotateY(calc(12deg*var(--dx))) rotate(3deg);
+    transition: transform .5s var(--spring), opacity .23s;
+  }
+  .project a:active .device-pair { scale: .98 }
+  .project a .device-pair { transition: scale .25s var(--ease) }
+
+  /* A touch screen has no hover. Reveal both views on entry and leave
+     the complete link available to the first tap. */
+  @media (hover: none) {
+    .preview[data-entered] .laptop { transform: translateX(-4%) scale(.94) }
+    .preview[data-entered] .phone {
+      transform: translate(6%,1%) rotate(3deg) scale(.89);
+      opacity: 1; transition-delay: calc(var(--delay) + .38s);
+    }
+  }
+
+  /* Offset the backing prints and move the foreground against the lens. */
+  .identity::before,.print-stack::after { transition: transform .67s var(--spring) }
+  .print-stack > :first-child {
+    transition: transform var(--settle), box-shadow .5s;
+    transform-origin: center 68%;
+  }
+  .print-stack[data-entered] > :first-child { animation: print-settle .86s var(--ease) backwards }
+  @keyframes print-settle {
+    from { translate: 0 9%; rotate: -4deg; scale: .94 }
+  }
+  .about-intro .print-stack[data-tracking]::after {
+    transform: translateY(-1%) rotate(calc(4.6deg + var(--dx)*1.1deg));
+  }
+  @media (max-width: 740px) {
+    .about-intro .print-stack[data-tracking]::after { transform: rotate(3deg) }
+  }
+  :is(.identity[data-tracking],a:focus-visible .identity)::before {
+    transform: translate(-6%,1%) rotate(-17deg);
+  }
+  :is(.identity[data-tracking],a:focus-visible .identity)::after {
+    transform: translate(7%,-3%) rotate(14deg);
+  }
+  :is(.print-stack[data-tracking],a:focus-visible .print-stack) > :first-child {
+    transform: translateY(-4%) rotateX(calc(-8deg*var(--dy))) rotateY(calc(11deg*var(--dx)));
+    box-shadow: 0 18px 30px -14px #0006;
+    transition: transform var(--follow),box-shadow .5s;
+  }
+  .profile img { transition: transform .55s var(--ease) }
+  .identity-face img { transition: filter .6s, transform .55s var(--ease) }
+  .print-stack[data-tracking] img { transform: translate(calc(var(--dx)*2%),calc(var(--dy)*1.6%)) scale(1.045) }
+  .identity-face::before {
+    transform: translate(calc(var(--dx)*-6%),calc(var(--dy)*-4%));
+    transition: transform .54s var(--ease);
+  }
+  @media (hover: none) {
+    .about-intro .print-stack[data-entered]::after { transform: rotate(3deg) }
+    .identity[data-entered]::before { transform: rotate(-13deg) }
+    .identity[data-entered]::after { transform: rotate(11deg) }
+  }
+
+  /* The case study keeps both screens readable. Only the devices move. */
+  .devices figure { perspective: 1600px }
+  .devices[data-entered] figure {
+    animation: device-arrive .9s var(--ease) backwards;
+  }
+  .devices[data-entered] figure + figure { animation-delay: .14s }
+  .devices :is(.phone,.laptop) { transition: transform var(--settle) }
+  .devices[data-tracking] .laptop {
+    transform: rotateX(calc(var(--dy)*-4deg)) rotateY(calc(var(--dx)*6deg)) translateY(-1.5%);
+  }
+  .devices[data-tracking] .phone {
+    transform: translate(calc(var(--dx)*-6%),calc(-3% - var(--dy)*3%))
+               rotateX(calc(var(--dy)*-7deg)) rotateY(calc(var(--dx)*12deg)) rotate(calc(-3deg*var(--dx)));
+  }
+  @supports (animation-timeline: view()) {
+    .devices .laptop,.devices .phone {
+      animation: float-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+    .devices .laptop { --drift: 6% }
+    .devices .phone { --drift: 14% }
+    @keyframes float-up { from { translate: 0 var(--drift) } to { translate: 0 0 } }
+  }
+
+  /* Let each group of tools follow its own service description. */
+  .services details { position: relative }
+  .services details::after {
+    content: ""; position: absolute; bottom: -1px; inset-inline: 0;
+    background: var(--accent); height: 1px;
+    transform: scaleX(0); transform-origin: left; transition: transform .54s var(--ease);
+  }
+  .services details:is(:hover,:focus-within)::after { transform: scaleX(1) }
+  .services details[open] :is(p,li) { animation: tool-in .52s var(--ease) backwards }
+  .services details[open] li { animation-delay: .07s }
+  .services details[open] li:nth-child(n+3) { animation-delay: .12s }
+  .services details[open] li:nth-child(n+5) { animation-delay: .17s }
+  .services details[open] li:nth-child(n+7) { animation-delay: .22s }
+  .services details[open] li:nth-child(n+9) { animation-delay: .27s }
+  @keyframes tool-in { from { opacity: 0; transform: translateY(10px) } }
+  @supports (interpolate-size: allow-keywords) {
+    .services details::details-content {
+      interpolate-size: allow-keywords; overflow: clip; height: 0;
+      transition: height .45s var(--ease), content-visibility .45s allow-discrete;
+    }
+    .services details[open]::details-content { height: auto }
+  }
+}

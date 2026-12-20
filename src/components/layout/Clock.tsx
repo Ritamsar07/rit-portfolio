@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { whenIdle } from "@/lib/env";
 
 /**
  * Live local time. Reads the clock only in the browser (after mount) so the
@@ -14,9 +13,7 @@ export function Clock({ timeZone, label }: { timeZone: string; label: string }) 
 
   useEffect(() => {
     let id: number | undefined;
-    let cancelled = false;
-    whenIdle(() => {
-      if (cancelled) return;
+    function start() {
       const fmt = new Intl.DateTimeFormat("en-GB", {
         timeZone,
         hour: "2-digit",
@@ -26,10 +23,13 @@ export function Clock({ timeZone, label }: { timeZone: string; label: string }) 
       const tick = () => setTime(fmt.format(new Date()));
       tick();
       id = window.setInterval(tick, 15_000);
-    }, 3000);
+    }
+    const idle = typeof window.requestIdleCallback === "function";
+    const pending = idle ? window.requestIdleCallback(start, { timeout: 3000 }) : window.setTimeout(start, 200);
     return () => {
-      cancelled = true;
-      if (id) window.clearInterval(id);
+      if (idle) window.cancelIdleCallback(pending);
+      else window.clearTimeout(pending);
+      window.clearInterval(id);
     };
   }, [timeZone]);
 

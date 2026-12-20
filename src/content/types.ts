@@ -46,7 +46,7 @@ export type Project = {
   liveUrl: string;
   featured: boolean;
   /** Real screenshots captured from the live site. */
-  images: { desktop: string; mobile: string; alt: string };
+  images: { desktop: string; mobile: string; alt: string; mobileAlt: string };
   /** Case-study body. Placeholders until Ritam supplies details. */
   problem: Maybe<string>;
   approach: Maybe<string>[];

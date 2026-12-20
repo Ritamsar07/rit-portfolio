@@ -28,6 +28,7 @@ export const projects: Project[] = [
     images: {
       desktop: "/work/sam-studio/desktop.webp",
       mobile: "/work/sam-studio/mobile.webp",
+      mobileAlt: "Sam Studio on mobile with a portrait, a Book Appointment button and WhatsApp and Call Now shortcuts",
       alt: "Sam Studio home page: full-width portrait hero with the headline 'Real skin. Real results.' and a Book Appointment button",
     },
     problem: TODO("What the client needed"),
@@ -49,6 +50,7 @@ export const projects: Project[] = [
     images: {
       desktop: "/work/gaming-lounge/desktop.webp",
       mobile: "/work/gaming-lounge/mobile.webp",
+      mobileAlt: "Gaming Lounge on mobile with an overhead view of the PC stations and buttons to book a slot or explore the games",
       alt: "Gaming lounge website: an isometric 3D model of the lounge behind the headline 'Game hard. Sip slow.'",
     },
     problem: TODO("Why the gaming lounge site was built (client or concept?)"),
@@ -72,6 +74,7 @@ export const projects: Project[] = [
     images: {
       desktop: "/work/pcnc/desktop.webp",
       mobile: "/work/pcnc/mobile.webp",
+      mobileAlt: "PCNC mobile homepage with Get Connected and Explore Services buttons above the broadband network statistics",
       alt: "PCNC home page: dark network-themed hero about high-speed fibre connectivity with a stats card",
     },
     problem: TODO("What PCNC needed"),
@@ -93,6 +96,7 @@ export const projects: Project[] = [
     images: {
       desktop: "/work/dragon-king-shotokan/desktop.webp",
       mobile: "/work/dragon-king-shotokan/mobile.webp",
+      mobileAlt: "Dragon King Shotokan on mobile with a red and white tiger crest above the karate association name",
       alt: "Dragon King Shotokan Karate home page: maroon hero with the academy's crest and name",
     },
     problem: TODO("What the academy needed"),
@@ -116,6 +120,7 @@ export const projects: Project[] = [
     images: {
       desktop: "/work/melbourne-13-taxi/desktop.webp",
       mobile: "/work/melbourne-13-taxi/mobile.webp",
+      mobileAlt: "Melbourne 13 Taxi mobile booking screen with a yellow Book Now button and a pickup form below",
       alt: "Melbourne 13 Taxi Services home page: hero with the headline about a comfortable taxi trip and a Book Now button",
     },
     problem: TODO("Starting position before the work"),
@@ -136,7 +141,8 @@ export const projects: Project[] = [
     images: {
       desktop: "/work/hamilton-piano/desktop.webp",
       mobile: "/work/hamilton-piano/mobile.webp",
-      alt: "Hamilton Piano Co home page with the headline 'It's time to find your dream piano' and a Search Inventory button",
+      alt: "Hamilton Piano Co inventory with two upright pianos flanking a baby grand and a Search Inventory button",
+      mobileAlt: "Hamilton Piano Co mobile shop with an inventory search, partner logos and a row of pianos on sale",
     },
     problem: TODO("Starting position before the work"),
     approach: [TODO("SEO, AEO and GEO work done")],
@@ -156,6 +162,7 @@ export const projects: Project[] = [
     images: {
       desktop: "/work/evermore-ridge/desktop.webp",
       mobile: "/work/evermore-ridge/mobile.webp",
+      mobileAlt: "Evermore Ridge on mobile with a line drawing of the venue above an outdoor wedding ceremony photo",
       alt: "Evermore Ridge home page: venue logo above the heading 'Welcome to Evermore Ridge Venue' and a wedding photo",
     },
     problem: TODO("Starting position before the work"),
@@ -181,6 +188,7 @@ export const projects: Project[] = [
     images: {
       desktop: "/work/nw-melbourne-taxi/desktop.webp",
       mobile: "/work/nw-melbourne-taxi/mobile.webp",
+      mobileAlt: "North West Melbourne Taxi mobile homepage with a teal phone bar and a Book Now button over a taxi photo",
       alt: "North West Melbourne Taxi Services home page: hero with the company's headline and a Book Now button",
     },
     problem: TODO("Starting position: rankings, traffic or calls before the work"),
@@ -195,9 +203,6 @@ export const projects: Project[] = [
 
 export const websiteProjects = projects.filter((p) => p.kind !== "seo");
 export const seoProjects = projects.filter((p) => p.kind === "seo");
-/** Kept for older imports: every listed project is featured now. */
-export const featuredProjects = projects;
-export const moreProjects: typeof projects = [];
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default async function Image() {
-  return ogImage({ label: "About", title: "Design, code and", emphasis: "search." });
+  return ogImage({ label: "About", title: "Hi, I’m", emphasis: "Ritam." });
 }
