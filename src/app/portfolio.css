@@ -119,6 +119,8 @@
 .services details:first-child { padding-top: 0 }
 .services summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 24px }
 .services summary::-webkit-details-marker { display: none }
+.services summary { position: relative }
+.services summary::before { content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) 0 }
 .services summary::after { content: "+"; flex-shrink: 0; color: var(--accent); transition: rotate .35s var(--ease) }
 .services [open] summary::after { rotate: 45deg }
 .services p { color: var(--soft); max-width: 52ch; margin-block: 24px }

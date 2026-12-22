@@ -5,6 +5,8 @@ import { RequestedPath } from "@/components/RequestedPath";
 export const metadata: Metadata = {
   title: "Page not found",
   robots: { index: false },
+  // Do not inherit the home page canonical.
+  alternates: { canonical: null },
 };
 
 export default function NotFound() {
