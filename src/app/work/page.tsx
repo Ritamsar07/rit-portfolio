@@ -10,8 +10,11 @@ import { ProjectNotes } from "./ProjectNotes";
 import { CtaBlock } from "@/components/ui/CtaBlock";
 import { projects } from "@/content/projects";
 
+// Not preloaded: prefetching /work from any page would otherwise pull these
+// fonts (about 60 KB) into pages that never use them.
 const serif = localFont({
   variable: "--folio-serif",
+  preload: false,
   src: [
     { path: "../../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", style: "normal" },
     { path: "../../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", style: "italic" },
@@ -19,6 +22,7 @@ const serif = localFont({
 });
 const condensed = localFont({
   variable: "--folio-condensed",
+  preload: false,
   src: "../../../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2",
 });
 

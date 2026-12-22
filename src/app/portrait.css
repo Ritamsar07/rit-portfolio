@@ -67,6 +67,11 @@
 .studio-brand svg { width: calc(40 * var(--unit)); height: auto }
 .studio-email { position: absolute; left: 16.85% }
 .studio-privacy { position: absolute; left: 73.3%; color: #68665f }
+/* Taller hit areas (44px) for small text controls, without moving them. */
+.studio-brand { position: relative }
+.studio-brand::after,.studio-email::after,.studio-privacy::after {
+  content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) 0;
+}
 .studio-social { display: flex; flex-direction: column; align-items: flex-end }
 .studio-social a { padding-block: .35em; margin-top: -.35em; margin-bottom: .35em }
 .studio-links { display: grid; gap: calc(4 * var(--unit)) }

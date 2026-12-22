@@ -129,7 +129,13 @@ export function PortraitHero() {
           </Link>
         </div>
       </dialog>
-      <dialog ref={privacy} className="studio-dialog" aria-label={copy.privacy}>
+      <dialog ref={privacy} className="studio-dialog" aria-label={copy.privacy} onClick={event => {
+        // Close on a click on the backdrop, as the menu does. The dialog's own
+        // padding is inside its box, so a click there keeps it open.
+        const box = event.currentTarget.getBoundingClientRect();
+        const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+        if (event.target === event.currentTarget && outside) event.currentTarget.close();
+      }}>
         <button onClick={() => privacy.current?.close()}>{copy.close} ×</button>
         <p>{copy.note}</p>
       </dialog>

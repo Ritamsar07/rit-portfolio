@@ -17,6 +17,15 @@ const filters = [
 ] as const;
 const number = (value: number) => String(value).padStart(2, "0");
 
+// The skip link and "Back to top" also change the hash (#main). Only a filter
+// hash or no hash changes the filter; any other hash keeps the current one.
+let lastFilter = "all";
+function readFilter() {
+  const hash = location.hash.slice(1);
+  if (!hash || filters.some(([value]) => value === hash)) lastFilter = hash || "all";
+  return lastFilter;
+}
+
 function ProjectCard({ item, artwork, gallery }: { item: Entry; artwork: ReactNode; gallery: boolean }) {
   return (
     <article className={styles.card}>
@@ -70,7 +79,7 @@ export function WorkIndex({ items, children }: { items: Entry[]; children: React
     window.addEventListener("hashchange", beforeFilter);
     return () => window.removeEventListener("hashchange", beforeFilter);
   }, []);
-  const hash = useSyncExternalStore(subscribe, () => location.hash.slice(1), () => "");
+  const hash = useSyncExternalStore(subscribe, readFilter, () => "all");
   const active = filters.find(([value]) => value === hash)?.[0] ?? "all";
   function filter(event: MouseEvent<HTMLAnchorElement>) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
