@@ -5,15 +5,6 @@ export const site = {
   role: "Web developer & SEO, AEO, GEO specialist",
   /** Shown in the hero label. */
   shortRole: "Web developer & SEO, AEO, GEO",
-  hero: {
-    // Chosen by Ritam, 16 Dec 2026 (replaces "Built to load. Built to rank."),
-    // from his CV summary: "get found on search and in AI-generated answers
-    // and get chosen by the people who land on their site".
-    // Revision 5 (Aurora Glass, chosen 16 Dec 2026): gradient on the last two words.
-    lines: ["Websites that"],
-    emphasis: "get found.",
-    sub: "I'm Ritam. I design and build websites, and do SEO, AEO and GEO, so businesses get found on Google and in AI answers.",
-  },
   /** Production URL. Used for canonical URLs, sitemap and Open Graph. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ??
     // On Vercel, fall back to the production domain it provides at build time.

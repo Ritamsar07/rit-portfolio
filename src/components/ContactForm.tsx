@@ -6,10 +6,10 @@ import { serviceOptions } from "@/lib/contact-options";
 type Status = "idle" | "sending" | "sent" | "not-configured" | "error";
 type Errors = Partial<Record<"name" | "email" | "website" | "service" | "message", string[]>>;
 
-const fieldCls =
-  "w-full rounded-[14px] border border-line bg-white/[0.04] px-4 py-3.5 text-bone placeholder:text-muted/70 transition-colors hover:border-white/25 focus:border-signal aria-[invalid=true]:border-pink [&>option]:bg-ink-2";
+const fieldCls = "entry";
 
-export function ContactForm({ email, whatsappUrl }: { email: string; whatsappUrl: string }) {
+export function ContactForm({ email, whatsappUrl, directEmail }: { email: string; whatsappUrl: string; directEmail: boolean }) {
+  const [draft, setDraft] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const form = useRef<HTMLFormElement>(null);
@@ -23,6 +23,17 @@ export function ContactForm({ email, whatsappUrl }: { email: string; whatsappUrl
     e.preventDefault();
     // Validation runs on the server with Zod (one schema, no Zod in the browser bundle).
     const data = Object.fromEntries(new FormData(e.currentTarget));
+    if (directEmail) {
+      const service = serviceOptions.find((item) => item.value === data.service)?.label;
+      const body = [
+        "Hi Ritam,", "", data.message, "",
+        data.website && `Website: ${data.website}`, data.name, data.email,
+      ].join("\n");
+      const href = `mailto:${email}?subject=${encodeURIComponent("Project enquiry — " + service)}&body=${encodeURIComponent(body)}`;
+      setDraft(href);
+      window.location.href = href;
+      return;
+    }
     setErrors({});
     setStatus("sending");
     try {
@@ -54,7 +65,8 @@ export function ContactForm({ email, whatsappUrl }: { email: string; whatsappUrl
   const describe = (k: keyof Errors) => (err(k) ? `${k}-error` : undefined);
 
   return (
-    <form ref={form} onSubmit={onSubmit} noValidate className="grid gap-6" aria-describedby="form-status">
+    <form ref={form} onSubmit={onSubmit} noValidate={!directEmail} onChange={() => setDraft("")} className="grid gap-6" aria-describedby="form-status">
+      {directEmail && <p className="text-muted">This opens a draft in your email app. You can review it before sending.</p>}
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block text-[14px] font-medium text-bone">Your name</label>
@@ -78,7 +90,7 @@ export function ContactForm({ email, whatsappUrl }: { email: string; whatsappUrl
         </div>
         <div>
           <label htmlFor="service" className="mb-2 block text-[14px] font-medium text-bone">What do you need?</label>
-          <select id="service" name="service" required defaultValue="" className={`${fieldCls} appearance-none`} aria-invalid={!!err("service")} aria-describedby={describe("service")}>
+          <select id="service" name="service" required defaultValue="" className={fieldCls} aria-invalid={!!err("service")} aria-describedby={describe("service")}>
             <option value="" disabled>Choose one</option>
             {serviceOptions.map((o) => (
               <option key={o.value} value={o.value}>{o.label}</option>
@@ -90,7 +102,7 @@ export function ContactForm({ email, whatsappUrl }: { email: string; whatsappUrl
 
       <div>
         <label htmlFor="message" className="mb-2 block text-[14px] font-medium text-bone">About the project</label>
-        <textarea id="message" name="message" rows={6} required placeholder="What does your business do, and what should the website or SEO work achieve?" className={fieldCls} aria-invalid={!!err("message")} aria-describedby={describe("message")} />
+        <textarea id="message" name="message" rows={4} required placeholder="What does your business do, and what should the website or SEO work achieve?" className={fieldCls} aria-invalid={!!err("message")} aria-describedby={describe("message")} />
         {err("message") && <p id="message-error" className="mt-2 text-[15px] text-pink">{err("message")}</p>}
       </div>
 
@@ -107,10 +119,11 @@ export function ContactForm({ email, whatsappUrl }: { email: string; whatsappUrl
           disabled={status === "sending"}
           className="pill pill-primary disabled:opacity-60"
         >
-          {status === "sending" ? "Sending…" : "Send message"} <span aria-hidden="true" className="pill-arrow">→</span>
+          {directEmail ? "Open email draft" : status === "sending" ? "Sending…" : "Send message"} <span aria-hidden="true" className="pill-arrow">→</span>
         </button>
         <p id="form-status" role="status" aria-live="polite" className="text-[15px]">
-          {status === "sent" && <span className="text-bone">Thanks. Your message is on its way; I&apos;ll reply by email.</span>}
+          {draft && <span className="text-muted">No email app? <a href={draft} className="underline">Reopen the draft</a> or email {email} from your inbox.</span>}
+          {status === "sent" && <span className="text-bone">Thanks. Your message is on its way. I&apos;ll reply by email.</span>}
           {status === "not-configured" && (
             <span className="text-muted">
               The form isn&apos;t connected yet. Please email{" "}

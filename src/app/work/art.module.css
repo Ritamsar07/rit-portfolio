@@ -1,0 +1,285 @@
+.stage {
+  --on: 0;
+  --lean: rotateX(calc(-8deg * var(--dy))) rotateY(calc(10deg * var(--dx)));
+  --shadow: 0 .25cqw .5cqw #18111026, 0 2.5cqw 4cqw -1.4cqw #180d0d66;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  aspect-ratio: 1.54;
+  border-radius: clamp(10px, 1vw, 26px);
+  background: #dddcd6;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 122cqw;
+}
+.scene > * { grid-area: 1/1 }
+.scene img { width: 100%; height: auto }
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-tracking], a:focus-visible .stage { --on: 1 }
+  @supports not (animation-timeline: view()) {
+    .stage[data-entered] .scene { animation: lift .88s var(--ease) backwards }
+  }
+  @keyframes lift {
+    from { opacity: .3; transform: translateY(8%) scale(.94) }
+  }
+}
+
+/* Polished side rail, earpiece and soft shadow shared by the mobile previews. */
+.handset {
+  width: 24%;
+  position: relative;
+  padding: .95cqw;
+  border-radius: 3.3cqw;
+  background: linear-gradient(120deg,#e2e0dc,#0e0d0c 6% 47%,#66615e 73%,#050505);
+  box-shadow: inset 0 0 0 .18cqw #fff9, inset .22cqw 0 .12cqw #fff6, var(--shadow);
+  transform: var(--lean) translateX(calc(var(--side, 1) * (22cqw + var(--on) * 2cqw)))
+    rotate(calc(var(--side, 1) * (7deg - var(--on) * 6deg))) scale(calc(1 + var(--on) * .06));
+  transition: transform var(--settle);
+}
+.handset img { border-radius: 2.5cqw }
+.handset::before {
+  content: "";
+  position: absolute;
+  left: 37%;
+  top: 2.5%;
+  width: 26%;
+  height: .66cqw;
+  border-radius: 99px;
+  background: #131312;
+}
+.handset::after, .browser::after, .front::after, .reverse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 37%, #fff1 44%, #fff5 51%, transparent 60%);
+  background-size: 245% 100%;
+  background-position: calc(95% - 46% * var(--on) - 35% * var(--dx)) 50%;
+  transition: background-position var(--settle);
+}
+.stage[data-tracking] :is(.handset, .browser, .photo, .wordmark, .ticket) { transition: transform var(--follow) }
+
+/* Full-bleed photography and a second, independently moving plane. */
+.sam-studio { background: #744c39 }
+.evermore-ridge { --side: -1; background: #3d402c }
+.photo {
+  object-fit: cover;
+  object-position: 50% 42%;
+  transform: scale(calc(1.02 + var(--on) * .08)) translate(calc(var(--dx) * -1.8%), calc(var(--dy) * -1.8%));
+  transition: transform var(--settle);
+}
+.sam-studio .photo { filter: brightness(.76) }
+.evermore-ridge .photo { filter: brightness(.63) }
+.wordmark {
+  position: relative;
+  text-align: center;
+  color: #fffaf1;
+  font: 400 15cqw/.84 var(--folio-serif), Georgia, serif;
+  letter-spacing: -.05em;
+  text-shadow: 0 .1em .35em #1e0f1230;
+  transform: translateX(calc(-19cqw + var(--dx) * 1.5cqw)) translateY(calc(1cqw + var(--dy) * 1.2cqw));
+  transition: transform var(--settle);
+}
+.wordmark i { display: block }
+.wordmark svg { display: block; width: 8cqw; margin: 0 auto 2.3cqw }
+.wordmark small {
+  display: block;
+  font: 500 1.55cqw/1 var(--font-inter), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  margin-top: 4cqw;
+}
+.evermore-ridge .wordmark {
+  font-size: 12cqw;
+  transform: translateX(calc(18cqw + var(--dx) * 1.5cqw)) translateY(calc(var(--dy) * 1.2cqw));
+}
+
+/* The physical pass turns over to reveal the actual desktop site. */
+.gaming-lounge {
+  background: radial-gradient(ellipse at 20% 12%, #ff9744, transparent 68%),
+    linear-gradient(135deg,#ff7026,#fe4306 59%,#b72506);
+}
+.gaming-lounge::before, .dragon-king-shotokan::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background: repeating-linear-gradient(110deg, #3b0b0026 0 1px, transparent 1px 4px);
+  mask-image: linear-gradient(125deg, black, transparent 33% 66%, black);
+}
+.pass {
+  width: 67%;
+  aspect-ratio: 1.6;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: var(--lean) rotateX(calc(10deg - var(--on) * 10deg))
+    rotateZ(calc(-10deg + var(--on) * 10deg)) rotateY(calc(-14deg + var(--on) * 194deg))
+    scale(calc(1 + var(--on) * .15));
+  transition: transform .88s cubic-bezier(.22,.76,.2,1);
+}
+.front, .reverse {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2.7cqw;
+  backface-visibility: hidden;
+  box-shadow: 0 .1cqw #c1beb7, 0 .38cqw #211e1b, inset 0 0 0 .15cqw #fff8, var(--shadow);
+}
+.front {
+  color: #fff8e9;
+  background: radial-gradient(ellipse at 95% 100%, #484640, transparent 46%),
+    linear-gradient(123deg,#1b1b1b 4%, #353534 21%, #0f0e0c 54%);
+  text-transform: uppercase;
+}
+.front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg,#fff1 0 .5px,transparent .5px 2px);
+  opacity: .34;
+}
+.front::after { background-position: 33% 50%; opacity: .5 }
+.reverse { background: #151311; transform: rotateY(180deg) }
+.reverse img { height: 100%; object-fit: cover }
+.gameTitle, .dojo {
+  position: absolute;
+  left: 6%;
+  top: 10%;
+  font: 400 9.2cqw/.99 var(--folio-condensed), sans-serif;
+  letter-spacing: -.035em;
+}
+.gameTitle i {
+  font: italic 1.12em/.84 var(--folio-serif), Georgia, serif;
+  text-transform: lowercase;
+  color: #ff6a2c;
+}
+.emblem { position: absolute; width: 13%; top: 11%; right: 6%; color: #ff6020 }
+.passMeta {
+  position: absolute;
+  left: 6%;
+  bottom: 11%;
+  font: 500 1.74cqw/1 var(--font-plex), monospace;
+  letter-spacing: .12em;
+}
+.barcode {
+  position: absolute;
+  bottom: 10%;
+  right: 6%;
+  width: 26%;
+  height: 12%;
+  background: repeating-linear-gradient(to right,currentColor 0 .15cqw,transparent .15cqw .49cqw,
+    currentColor .49cqw .96cqw, transparent .96cqw 1.18cqw, currentColor 1.18cqw 1.41cqw,
+    transparent 1.41cqw 1.67cqw, currentColor 1.67cqw 1.76cqw, transparent 1.76cqw 2.22cqw);
+}
+.dragon-king-shotokan {
+  background: radial-gradient(circle at center, #8a191e, #360707);
+}
+.dragon-king-shotokan::before { background: repeating-radial-gradient(circle, #edab7933 0 1px, transparent 1px 1cqw) }
+.dragon-king-shotokan .pass { rotate: calc(17deg - var(--on) * 17deg); transition: transform .88s var(--ease), rotate .7s var(--ease) }
+.dragon-king-shotokan .front { background: #ede8dc; color: #321710 }
+.dojo { font-size: 6.25cqw; top: 21%; line-height: 1.09 }
+.crest {
+  position: absolute;
+  width: 30%;
+  right: 5%;
+  top: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #8a191e;
+}
+.crest img { width: 120%; max-width: none; position: relative; left: -10%; top: -43% }
+
+
+/* A floating desktop with a second screen sliding past the edge. */
+.pcnc {
+  background:
+    repeating-radial-gradient(ellipse 90% 76% at 105% 140%, transparent 0 2.5cqw,#d5feff33 2.5cqw 2.64cqw),
+    linear-gradient(140deg,#a7e3f3,#6ba8e8 58%,#295196);
+}
+.hamilton-piano {
+  --side: -1;
+  background: linear-gradient(28deg,#8e9a8d, #d7d8c6 53%,#e5e4d8);
+}
+.hamilton-piano::before {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  background: repeating-linear-gradient(116deg,#24312420 0 8%,#fff3 9% 12%,#24312420 14% 17%);
+  filter: blur(1.8cqw);
+}
+.browser {
+  position: relative;
+  width: 75%;
+  border-radius: 1.7cqw;
+  padding: .55cqw;
+  background: #fff7;
+  box-shadow: inset 0 0 0 1px #fff9, var(--shadow);
+  transform: var(--lean) translateX(calc(var(--side, 1) * (-4cqw - var(--on) * 1.5cqw)))
+    rotateY(calc(var(--side, 1) * (13deg - var(--on) * 12deg)));
+  transition: transform var(--settle);
+}
+.browser img { border-radius: 1.15cqw }
+.browser + .handset {
+  position: absolute;
+  width: 18%;
+  padding: .74cqw;
+  border-radius: 2.5cqw;
+  transform: var(--lean) translate(calc(var(--side, 1) * (29cqw + var(--on) * 3cqw)),calc(6cqw - var(--on) * 3cqw))
+    scale(calc(1 + var(--on) * .15));
+}
+.browser + .handset img { border-radius: 1.78cqw }
+
+/* Printed airport ticket with a perforated stub and a separate booking screen. */
+.melbourne-13-taxi {
+  --side: -1;
+  background: radial-gradient(circle at 30% 10%, #4c4945, #151513 82%);
+}
+.nw-melbourne-taxi { background: linear-gradient(160deg, #65d3c8, #19777c); --side: 1 }
+.ticket {
+  position: relative;
+  width: 66%;
+  padding: 4.3cqw;
+  color: #17160d;
+  background: #ffc400;
+  border-radius: 1.3cqw;
+  box-shadow: var(--shadow);
+  transform: var(--lean) translate(calc(10cqw + var(--on) * 1cqw),-2cqw)
+    rotate(calc(8deg - var(--on) * 7deg));
+  transition: transform var(--settle);
+}
+.ticket > span, .route {
+  font: 500 1.85cqw/1 var(--font-plex), monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.ticket strong {
+  display: block;
+  font: 400 9.7cqw/1 var(--folio-condensed), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+  margin: 1cqw auto 5cqw;
+}
+.route { width: 75%; display: flex; gap: 1.25cqw; align-items: center }
+.route i { flex: 1; border-top: .22cqw dashed currentColor }
+.route svg { width: 3cqw }
+.stub {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 19%;
+  border-left: .3cqw dashed currentColor;
+}
+.stub .barcode { width: 24cqw; height: 6cqw; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(90deg) }
+.melbourne-13-taxi .ticket { padding-left: 9.8cqw }
+.melbourne-13-taxi .handset { translate: -7cqw }
+.nw-melbourne-taxi .ticket {
+  transform: var(--lean) translate(calc(-10cqw - var(--on) * 1cqw),2cqw)
+    rotate(calc(-8deg + var(--on) * 7deg));
+  background: #f0eee0;
+  color: #064548;
+}
+.nw-melbourne-taxi .ticket strong { font-size: 7.8cqw }
+.nw-melbourne-taxi .handset { translate: 6cqw }

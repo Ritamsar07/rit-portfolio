@@ -1,0 +1,285 @@
+/* The opening has its own navigation. The shared bar returns over the work. */
+#site-header:not([data-offset="page"]):has(.nav-links[data-home=true]) .masthead { display: none }
+
+.hero {
+  --unit: 1px;
+  --edge: calc(20 * var(--unit));
+  --type: calc(14 * var(--unit));
+  --photo: round(nearest, 94svh, 2px);
+  --origin: max(-4.4%, calc(50% - var(--photo) * .58));
+  --grid: 5px;
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%231c1c1a' fill-opacity='.047' d='M0 0h6.55v6.55H0z'/%3E%3C/svg%3E");
+  --panel: #c2c0b6;
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  background: linear-gradient(to top, var(--paper), transparent 22%), var(--paper) var(--texture) 0 0/var(--grid) var(--grid);
+  color: var(--ink);
+  font: 400 var(--type)/1 var(--font-plex), monospace;
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+}
+.hero button { text-transform: inherit }
+.hero :is(a,button):focus-visible { outline: 1px solid currentColor; outline-offset: 3px }
+.studio-portrait,.studio-art,.studio-wire,.studio-mask,.studio-paper {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+.studio-portrait { z-index: -1; mask-image: linear-gradient(#000 84%, transparent) }
+.studio-ghost,.studio-mask canvas {
+  position: absolute;
+  left: 50%; top: var(--origin); translate: -50% 0;
+  width: var(--photo); height: var(--photo); max-width: none;
+}
+.studio-ghost {
+  transform-origin: center top;
+  scale: .96 1.11;
+  translate: calc(-50% + var(--pan-x, 0px)) var(--pan-y, 0px);
+  filter: grayscale(1) blur(calc(var(--photo) * .014)) brightness(1.025) contrast(1.06);
+  opacity: .88;
+}
+.studio-wire {
+  fill: none; stroke: #28282852; stroke-width: .7;
+}
+.studio-paper {
+  background: var(--paper) var(--texture) 0 0/var(--grid) var(--grid);
+}
+.studio-mask,.studio-paper { clip-path: var(--outline,inset(22% 20% 18%)) }
+.studio-mask canvas { height: round(nearest, calc(var(--photo)*1.16), 1px) }
+.studio-tag {
+  position: absolute; top: 0; left: 0;
+  width: 100px; height: 23px; top: -23px;
+  display: grid; place-items: center;
+  font: 13px/1 ui-monospace, Consolas, monospace; letter-spacing: -.02em;
+  background: var(--panel); transform-origin: bottom left;
+}
+.hero:not([data-printed]) .studio-ghost { filter: grayscale(1) }
+.hero:not([data-printed]) :is(.studio-mask,.studio-paper,.studio-tag,.studio-wire) { visibility: hidden }
+
+.studio-top,.studio-bottom { position: absolute; inset-inline: var(--edge); display: flex; justify-content: space-between }
+.studio-top { top: var(--edge); align-items: flex-start }
+.studio-brand {
+  display: flex; gap: calc(6 * var(--unit)); align-items: center;
+  font: 400 calc(17 * var(--unit))/.84 var(--font-inter), sans-serif;
+  letter-spacing: -.045em; text-transform: none;
+}
+.studio-brand svg { width: calc(40 * var(--unit)); height: auto }
+.studio-email { position: absolute; left: 16.85% }
+.studio-privacy { position: absolute; left: 73.3%; color: #68665f }
+.studio-social { display: flex; flex-direction: column; align-items: flex-end }
+.studio-social a { padding-block: .35em; margin-top: -.35em; margin-bottom: .35em }
+.studio-links { display: grid; gap: calc(4 * var(--unit)) }
+.studio-top .studio-links { position: absolute; top: calc(90 * var(--unit)); left: 0 }
+.studio-links a {
+  display: grid; place-items: center; background: #e5e3dc;
+  height: calc(28 * var(--unit)); width: calc(107 * var(--unit));
+  transition: color .25s, background .25s;
+}
+.studio-links a:hover { background: #d7d5cb }
+.studio-request:hover { background: #aaa99f }
+.roll { display: block; overflow: hidden; line-height: 1.1; margin-block: -.05em }
+.roll > span { display: block; position: relative }
+.roll > span[data-letters] { color: transparent }
+.roll > span[data-letters]::after { content: attr(data-letters) / ""; position: absolute; inset: 0; white-space: nowrap; color: #282828 }
+.studio-name p { overflow: hidden }
+.studio-name p span { display: block }
+
+.studio-name {
+  position: absolute; top: calc(50% - 16px); inset-inline: var(--edge); translate: 0 -50%;
+  font: 400 clamp(108px, calc(13.125vw - 60px), 150px)/.9 var(--font-inter), Arial, sans-serif;
+  text-transform: none; letter-spacing: -.02em; pointer-events: none;
+}
+.studio-name h1 { display: flex; justify-content: space-between; font: inherit; letter-spacing: inherit }
+.studio-name h1 > span { display: block; overflow: hidden }
+.studio-name h1 > span > span { display: block }
+.studio-name h1 > span:first-child > span { margin-left: -.065em }
+.studio-name h1 > span:last-child > span { margin-right: -.03em }
+.studio-name p {
+  margin-top: calc(10 * var(--unit)); font-size: clamp(18px,calc(0.625vw + 10px),20px); line-height: 1.05;
+  color: var(--soft); letter-spacing: -.02em;
+}
+.studio-dot,.studio-pointer { display: inline-block; width: calc(10 * var(--unit)); aspect-ratio: 1; background: #282828 }
+.studio-dot { margin-left: .026em; background: var(--accent) }
+.studio-pointer { position: absolute; top: 0; left: 0; display: none; pointer-events: none; z-index: 3 }
+@media (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .hero[data-tracking]:not(:has(dialog[open])),.hero[data-tracking] :is(a,button):not(dialog *) { cursor: none }
+  .hero[data-tracking]:not(:has(dialog[open])) .studio-pointer { display: block; background: white; mix-blend-mode: difference }
+}
+.studio-bottom { bottom: var(--edge); align-items: flex-end }
+.studio-request {
+  display: flex; align-items: center; gap: calc(15 * var(--unit));
+  padding: calc(5 * var(--unit)) var(--edge) calc(5 * var(--unit)) calc(5 * var(--unit));
+  width: calc(290 * var(--unit)); background: var(--panel);
+  transition: background .3s, color .3s;
+}
+.studio-thumbs {
+  display: grid; width: calc(70 * var(--unit)); height: calc(55 * var(--unit));
+  background: #dfddd5; overflow: hidden;
+}
+.studio-thumbs img { grid-area: 1/1; width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: cover }
+.studio-thumbs img + img { opacity: 0 }
+.studio-request i,.studio-mobile-menu i {
+  display: block; width: 3px; height: 3px; background: transparent; margin-left: auto;
+  box-shadow: 0 -6px, 6px 0, 0 6px, -6px 0;
+  transition: rotate .6s var(--ease);
+}
+.studio-request:hover i { rotate: 135deg }
+.studio-mobile-menu { display: none }
+.studio-dialog {
+  position: fixed; inset: 0; margin: auto; color: var(--ink); background: var(--paper);
+  width: min(90vw, 440px); padding: 25px;
+}
+.studio-dialog[open] { display: grid; gap: 24px; justify-items: start }
+.studio-dialog::backdrop { background: #2226; backdrop-filter: blur(12px) }
+.studio-dialog button:first-child { justify-self: end }
+.studio-dialog p { font: 400 19px/1.4 var(--font-inter),sans-serif; text-transform: none }
+.studio-dialog .studio-social { align-items: flex-start; gap: 6px }
+.studio-dialog .studio-links { width: 100% }
+.studio-dialog .studio-links a { height: 44px; width: 100% }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-printed]:not([data-instant]) .studio-name :is(h1 > span > span,p span) {
+    animation: word-in .6s cubic-bezier(.65,0,.35,1) .22s both;
+  }
+  .hero[data-printed]:not([data-instant]) .studio-name h1 > span:last-child > span { animation-delay: .32s }
+  .hero[data-printed]:not([data-instant]) .studio-name p span { animation-delay: .42s }
+  .hero[data-printed]:not([data-instant]) :is(.studio-top,.studio-bottom) {
+    animation: studio-in 1.05s cubic-bezier(.25,.25,0,1) .18s both;
+  }
+  .hero[data-printed]:not([data-instant]) .studio-art { animation: print-in .85s var(--ease) both }
+  .studio-dot { animation: blink 1s step-end infinite }
+  .hero[data-printed] .studio-thumbs img:not(:only-child) { animation-name: thumb; animation-duration: 8.4s; animation-timing-function: linear; animation-iteration-count: infinite }
+  .studio-thumbs img:nth-child(2) { animation-delay: 2.8s }
+  .studio-thumbs img:nth-child(3) { animation-delay: 5.6s }
+  @keyframes word-in { from { transform: translateY(108%) } }
+  @keyframes studio-in { from { opacity: 0; transform: translateY(1.1em); filter: blur(10px) } }
+  @keyframes print-in { from { opacity: 0 } }
+  @keyframes blink { 50% { opacity: 0 } }
+  @keyframes thumb { 0%,30% { opacity: 1 } 34%,96% { opacity: 0 } 100% { opacity: 1 } }
+}
+/* Keep the entrance, cursor geometry and scroll transforms on separate layers. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { view-timeline-name: --hero }
+    .studio-portrait {
+      animation: portrait-away linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 87%;
+    }
+    .studio-name h1 > span, .studio-name p {
+      --drift: -9vw;
+      animation: name-away linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 52%;
+    }
+    .studio-name h1 > span:last-child { --drift: 9vw }
+    @keyframes portrait-away {
+      0% { transform: none; opacity: 1 }
+      38% { opacity: .95 }
+      100% { transform: translateY(19%) scale(.77); opacity: 0 }
+    }
+    @keyframes name-away {
+      0% { opacity: 1 }
+      to { translate: var(--drift) -3vh; opacity: 0 }
+    }
+  }
+}
+
+@media (max-width: 1199px) {
+  .studio-name { font-size: min(108px, 11vw); top: 49.7%; translate: none }
+  .studio-dot { width: 7px }
+  .studio-name p { margin-top: 16px; max-width: 24vw; text-wrap: balance; text-shadow: 0 0 4px var(--paper), 0 0 8px var(--paper) }
+  .studio-email { left: 112px }
+  .studio-privacy { left: auto; right: max(18%, 196px) }
+  .studio-request { width: 241px; gap: 10px; padding-right: 18px }
+  .studio-thumbs { width: 55px; height: 45px }
+}
+@media (min-width: 768px) and (orientation: portrait) {
+  .studio-name,.studio-email,.studio-credit,.studio-privacy { text-shadow: 0 0 6px var(--paper), 0 0 12px var(--paper) }
+  .studio-name p { max-width: 30vw }
+  .studio-email { padding: 3px; margin-top: -3px; background: color-mix(in srgb, var(--paper) 86%, transparent) }
+  .studio-credit,.studio-privacy { background: color-mix(in srgb, var(--paper) 95%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--paper) 95%, transparent); color: #424242 }
+}
+@media (max-width: 767px), (max-width: 900px) and (orientation: landscape) {
+  .hero {
+    --edge: 16px; --photo: round(nearest, 70svh, 2px); --origin: calc(48.8% - var(--photo) / 2);
+    --grid: 3px; min-height: 530px;
+  }
+  .studio-top { top: 20px }
+  .studio-wire { stroke: #28282850 }
+  .studio-top :is(.studio-links,.studio-social,.studio-email),.studio-privacy,.studio-credit,.studio-request i,.studio-thumbs { display: none }
+  .studio-name {
+    top: auto; bottom: min(130px, 18%); translate: none;
+    font-size: min(108px, 28.8vw, 15svh); line-height: .8;
+    text-shadow: 0 0 6px var(--paper), 0 0 18px var(--paper);
+  }
+  .studio-name h1 { flex-direction: column; align-items: flex-start }
+  .studio-name h1 > span { padding: .04em; margin: -.04em }
+  .studio-name h1 > span:first-child { margin-left: -.04em }
+  .studio-name p { margin-top: 16px; font-size: min(18px,4.8vw); max-width: none }
+  .studio-dot { width: .067em }
+  .studio-ghost { scale: 1 1.07; mask-image: linear-gradient(transparent, #000 12%, #000 92%, transparent) }
+  .studio-bottom { bottom: min(50px, 7%); justify-content: center; gap: 8px }
+  .studio-request,.studio-mobile-menu {
+    display: flex; align-items: center; padding: 7px 10px; width: auto; min-height: 28px;
+    background: #e5e3dc; position: relative;
+  }
+  .studio-mobile-menu { background: var(--panel); gap: 9px }
+  .studio-mobile-menu i { margin: 0 3px; box-shadow: -3px -3px, 3px -3px, 3px 3px, -3px 3px }
+  .studio-request::after,.studio-mobile-menu::after { content: ""; position: absolute; inset: -8px 0 }
+}
+
+@media (min-width: 901px) and (min-aspect-ratio: 1/1) and (max-height: 540px) {
+  .studio-top .studio-links { top: 49px }
+  .studio-name { font-size: min(9.45vw, 16svh); top: 53% }
+}
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero { min-height: 355px }
+  .studio-bottom { bottom: 20px }
+  .studio-name { bottom: 68px }
+}
+@media (min-width: 768px) and (max-width: 900px) and (orientation: landscape) {
+  .hero { --photo: round(nearest, 94svh, 2px); --grid: 5px; --origin: -4.4% }
+}
+@media (max-width: 900px) and (max-height: 550px) and (orientation: landscape) {
+  .studio-name p { margin-top: 9px; font-size: 15px }
+}
+@media (max-width: 360px) {
+  .studio-name p { font-size: 14px }
+}
+
+.studio-sheet[open] {
+  width: 100%; max-width: none; height: 100dvh; max-height: none;
+  padding: 0; align-items: end; justify-items: stretch;
+  background: transparent; overflow: hidden;
+}
+.studio-sheet::backdrop { background: transparent; backdrop-filter: none }
+.studio-sheet-content {
+  position: relative; max-height: 100dvh; overflow: auto; min-width: 0;
+  padding: 72px 16px 16px;
+  background: linear-gradient(transparent 56px,var(--panel) 56px);
+  animation: sheet-up .55s var(--ease);
+}
+@keyframes sheet-up { from { translate: 0 100% } }
+.studio-sheet-close {
+  position: absolute; right: 16px; top: 0; background: var(--ink); color: white;
+  width: 36px; height: 36px; display: grid; place-items: center;
+}
+.studio-sheet-close i { width: 3px; height: 3px; box-shadow: 0 -6px,6px 0,0 6px,-6px 0; rotate: 45deg }
+.studio-sheet .studio-links { gap: 0; counter-reset: item; border-top: 1px solid #28282824 }
+.studio-sheet .studio-links a {
+  display: flex; gap: 10px; background: transparent; height: 52px;
+  font: 400 20px/1 var(--font-inter),sans-serif; text-transform: none;
+  color: #282828aa; border-bottom: 1px solid #28282824;
+}
+.studio-sheet .studio-links a::before { counter-increment: item; content: counter(item) "."; font: 14px/1 var(--font-plex),monospace }
+.studio-sheet .studio-links a:is([aria-current],:hover,:focus-visible) { color: #282828 }
+.studio-directory { display: flex; justify-content: space-between; gap: 12px; margin: clamp(24px,9.5svh,80px) 0 40px; font-size: min(14px,3.6vw) }
+.studio-directory > div { display: flex; flex-direction: column; align-items: flex-start; gap: 18px }
+.studio-directory > div > span,.studio-directory button { color: #282828ad }
+.studio-sheet .studio-social { gap: 0 }
+.studio-sheet .studio-request { width: 100%; background: var(--paper); padding: 5px 18px 5px 5px; gap: 10px }
+.studio-sheet .studio-thumbs { display: grid; height: 45px; width: 55px }
+.studio-sheet .studio-request i { display: block; scale: .7 }
+body:has(.studio-sheet[open]) { overflow: hidden }

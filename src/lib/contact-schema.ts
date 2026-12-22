@@ -24,5 +24,3 @@ export const contactSchema = z.object({
   company_url: z.string().max(500).optional(),
   started_at: z.coerce.number().optional(),
 });
-
-export type ContactInput = z.infer<typeof contactSchema>;

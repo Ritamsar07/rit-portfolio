@@ -1,0 +1,93 @@
+.services {
+  --top: clamp(92px, 12svh, 148px);
+  --step: clamp(68px, 6.3vw, 132px);
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 5vw;
+  align-items: start;
+  border-top: 1px solid var(--line);
+}
+.intro h2 { font-size: clamp(56px, 6.65vw, 155px) }
+.intro p {
+  font-size: clamp(20px, 1.8vw, 38px);
+  line-height: 1.3;
+  letter-spacing: -.03em;
+  max-width: 26ch;
+  margin: 1.25em 0 .9em;
+}
+.stack { display: grid; gap: clamp(24px, 3vw, 60px) }
+.stack li { container-type: inline-size }
+.card {
+  --inset: 5cqw;
+  display: block;
+  padding-inline: var(--inset);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: clamp(12px, 1.1vw, 24px);
+  box-shadow: 0 -1px 0 #1c1c1a0a, 0 12px 25px -22px #1c1c1a52;
+}
+.stack li:nth-child(2) .card { color: var(--ink); background: #deddd3 }
+.stack li:nth-child(3) .card { color: var(--ink); background: var(--accent) }
+.card h3 {
+  display: flex;
+  gap: 3cqw;
+  align-items: center;
+  height: var(--step);
+  font-size: clamp(25px, 5.05cqw, 72px);
+  letter-spacing: -.043em;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+.card h3 span { opacity: .83; letter-spacing: 0 }
+.body {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 7cqw;
+  align-items: center;
+  min-height: 42cqw;
+  padding-block: 6cqw;
+}
+.body p { font-size: clamp(17px, 2.67cqw, 32px); line-height: 1.36; letter-spacing: -.018em }
+.body span { display: flex; align-items: center; gap: 12px; margin-top: 3.6cqw }
+.body span svg { transition: translate .35s var(--ease) }
+.card:is(:hover, :focus-visible) .body span svg { translate: 4px -4px }
+.study { width: 100%; transition: scale .55s var(--ease) }
+.card:is(:hover, :focus-visible) .study { scale: 1.06 }
+
+/* Leave the headings of earlier cards exposed as the next print slides up.
+   Extra space under each one makes the stack release as a single unit. */
+@media (min-height: 710px) and (prefers-reduced-motion: no-preference) {
+  .stack li {
+    position: sticky;
+    top: calc(var(--top) + var(--i) * var(--step));
+    padding-bottom: calc(var(--left) * var(--step));
+  }
+  .stack li:has(:focus-visible) { z-index: 1 }
+  @media (min-width: 901px) {
+    .intro { position: sticky; top: var(--top) }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card { view-timeline-name: --print }
+    .study {
+      animation: draw linear both;
+      animation-timeline: --print;
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes draw {
+      from { rotate: -56deg; stroke-dasharray: 0 750 }
+      to { rotate: 0deg; stroke-dasharray: 750 750 }
+    }
+  }
+}
+@media (max-width: 900px) {
+  .services { grid-template-columns: minmax(0,1fr); gap: 32px }
+  .intro p { margin-block: 18px 8px; max-width: 35ch }
+}
+@media (max-width: 560px) {
+  .services { --top: 84px; --step: 58px }
+  .body { grid-template-columns: 1fr; gap: 6cqw; padding: 7cqw 1cqw }
+  .study { width: min(42cqw, 155px); margin-inline: auto }
+  .body span { margin-top: 18px }
+  .card h3 { font-size: clamp(22px, 7cqw, 29px) }
+}
